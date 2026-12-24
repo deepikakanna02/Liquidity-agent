@@ -175,5 +175,8 @@ which phase 2 must match exactly.
 ## Known limits
 
 - SQLite allows one writer at a time. That suits one shop; many tenants would need Postgres.
+- The no-overdraft rule checks total cash, not the balance on each past date, so a backdated
+  payment could make an earlier day look negative.
+- Invoices are settled in full. Splitting a payment (phase 2) will replace one bill with two.
 - Daily sales are assumed constant in the forecast.
 - Free hosting has no persistent disk, so the live demo reloads sample data on restart.
