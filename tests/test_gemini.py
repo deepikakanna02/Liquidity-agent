@@ -7,7 +7,7 @@ from typing import Any
 
 import httpx2
 import pytest
-from evals import free_tier, run
+from evals import baseline, free_tier, run
 from evals.free_tier import Patient, QuotaUsedUp
 from evals.report import report
 
@@ -197,3 +197,9 @@ def test_a_stopped_run_is_saved_and_carries_on(
     assert not (tmp_path / "gemini-partial.json").exists()
     # These were decided by rules, and the report must say so.
     assert "made 0 of" in report(tmp_path)
+
+
+def test_the_random_baseline_is_reported(tmp_path: Path) -> None:
+    baseline.main(tmp_path, seeds=1)
+    (tmp_path / "rules.json").write_bytes((run.HERE / "results" / "rules.json").read_bytes())
+    assert "Picking plans at random passes" in report(tmp_path)
