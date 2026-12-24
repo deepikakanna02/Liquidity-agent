@@ -3,8 +3,11 @@
 A cash-flow agent for small businesses. It watches the books, spots a cash crunch coming, and
 proposes a fix that a person approves before anything happens.
 
-**Status:** the ledger, cash engine, agent and approval gate work. Scenario scores and the dashboard
-are next; see [docs/DESIGN.md](docs/DESIGN.md) for the design and phases.
+**Measured:** 29 of 30 seeded scenarios pass (96.7%) with the rule-based policy. The Claude policy has
+not been scored yet. All numbers: [docs/RESULTS.md](docs/RESULTS.md).
+
+**Status:** the ledger, cash engine, agent, approval gate and scenario scoring work. The dashboard is
+next; see [docs/DESIGN.md](docs/DESIGN.md) for the design and phases.
 
 All data is synthetic and every external integration is simulated.
 
@@ -41,4 +44,5 @@ have Claude choose, explain and draft the messages; that costs money per run. Se
 
 ```sh
 uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest -n auto --cov
+uv run python -m evals.run   # plays and scores the 30 scenarios, free
 ```

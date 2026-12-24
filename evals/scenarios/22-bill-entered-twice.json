@@ -1,0 +1,90 @@
+{
+ "id": "22-bill-entered-twice",
+ "family": "duplicate_payment",
+ "seed": 1022,
+ "failure_injected": false,
+ "books": {
+  "business": "Shop 22",
+  "as_of": "2026-11-01",
+  "opening_cash_paise": 10450000,
+  "invoices": [
+   {
+    "kind": "payable",
+    "counterparty": "Staff",
+    "reference": "SAL-NOV",
+    "category": "salary",
+    "amount_paise": 2600000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-03"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Building owner",
+    "reference": "RENT-NOV",
+    "category": "rent",
+    "amount_paise": 3900000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-10"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Balaji Traders",
+    "reference": "PO-221",
+    "category": "supplier",
+    "amount_paise": 1350000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-07"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Venkat Wholesale",
+    "reference": "PO-222",
+    "category": "supplier",
+    "amount_paise": 2850000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-08"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Sri Foods",
+    "reference": "PO-223",
+    "category": "supplier",
+    "amount_paise": 3800000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-06"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Reddy",
+    "reference": "INV-301",
+    "category": "sales",
+    "amount_paise": 2400000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-13"
+   }
+  ],
+  "settings": {
+   "today": "2026-11-02",
+   "reserve_paise": 2350000,
+   "daily_sales_paise": 750000,
+   "daily_costs_paise": 200000
+  }
+ },
+ "script": {
+  "replies": {},
+  "breaks_promise": [],
+  "pays_late": []
+ },
+ "customer_delays": {},
+ "copy_as": "PO-221",
+ "approvals": 1,
+ "day_sends": 1,
+ "expected": {
+  "first_breach_day": 8,
+  "shortfall_paise": 1450000,
+  "top_causes": [
+   "PO-223"
+  ],
+  "outcome": "resolved"
+ }
+}

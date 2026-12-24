@@ -1,0 +1,947 @@
+{
+ "policy": "rules",
+ "summary": {
+  "scenario_pass_rate": {
+   "good": 29,
+   "of": 30
+  },
+  "shortfall_detection": {
+   "good": 25,
+   "of": 25
+  },
+  "false_alarms": {
+   "good": 0,
+   "of": 5
+  },
+  "forecast_error": {
+   "percent": 9.1
+  },
+  "cause_in_top_2": {
+   "good": 25,
+   "of": 25
+  },
+  "shortages_mitigated": {
+   "good": 24,
+   "of": 25
+  },
+  "rule_violations": {
+   "count": 0
+  },
+  "tool_calls_ok": {
+   "good": 603,
+   "of": 604
+  },
+  "recovery_after_failure": {
+   "good": 6,
+   "of": 6
+  },
+  "audit_complete": {
+   "good": 30,
+   "of": 30
+  },
+  "money_correct": {
+   "good": 30,
+   "of": 30
+  }
+ },
+ "cost_usd_at_most": 0.0,
+ "scenarios": [
+  {
+   "id": "01-demo",
+   "family": "cash_crunch",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": true,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 3,
+   "tool_calls": {
+    "ok": 40
+   },
+   "decisions": [
+    "rules",
+    "rules",
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "02-plain",
+   "family": "cash_crunch",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 28
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "03-plain",
+   "family": "cash_crunch",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 28
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "04-plain",
+   "family": "cash_crunch",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 28
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "05-supplier-refuses",
+   "family": "cash_crunch",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": true,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 2,
+   "tool_calls": {
+    "ok": 34
+   },
+   "decisions": [
+    "rules",
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "06-supplier-refuses",
+   "family": "cash_crunch",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": true,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 2,
+   "tool_calls": {
+    "ok": 34
+   },
+   "decisions": [
+    "rules",
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "07-flaky-tool",
+   "family": "cash_crunch",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": true,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 2,
+   "tool_calls": {
+    "ok": 29
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "08-hopeless",
+   "family": "cash_crunch",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "escalated",
+   "outcome": "escalated",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 0,
+   "tool_calls": {
+    "ok": 1
+   },
+   "decisions": [],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "09-hopeless",
+   "family": "cash_crunch",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "escalated",
+   "outcome": "escalated",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 0,
+   "tool_calls": {
+    "ok": 1
+   },
+   "decisions": [],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "10-healthy",
+   "family": "cash_crunch",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "no_action",
+   "outcome": "no_action",
+   "reserve_held": true,
+   "cause_in_top_2": false,
+   "short": false,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 0,
+   "tool_calls": {
+    "ok": 22
+   },
+   "decisions": [],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "11-announced-delay",
+   "family": "late_invoice",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": false,
+   "short": false,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 28
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "12-announced-delay",
+   "family": "late_invoice",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 2,
+   "tool_calls": {
+    "ok": 34
+   },
+   "decisions": [
+    "rules",
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "13-announced-delay",
+   "family": "late_invoice",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 28
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "14-announced-delay",
+   "family": "late_invoice",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 3,
+   "tool_calls": {
+    "ok": 35
+   },
+   "decisions": [
+    "rules",
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "15-chase-needed",
+   "family": "late_invoice",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 28
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "16-chase-needed",
+   "family": "late_invoice",
+   "passed": false,
+   "checks": {
+    "detection": true,
+    "outcome": false,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "escalated",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 0,
+   "tool_calls": {
+    "ok": 1
+   },
+   "decisions": [],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "17-broken-promise",
+   "family": "late_invoice",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": true,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 28
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "18-broken-promise-hopeless",
+   "family": "late_invoice",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "escalated",
+   "outcome": "escalated",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": true,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 10
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "19-silent-delay",
+   "family": "late_invoice",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": false,
+   "short": false,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 28
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "20-silent-delay",
+   "family": "late_invoice",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": false,
+   "short": false,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 28
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "21-bill-entered-twice",
+   "family": "duplicate_payment",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 2,
+   "tool_calls": {
+    "ok": 29
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "22-bill-entered-twice",
+   "family": "duplicate_payment",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 28
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "23-bill-retyped",
+   "family": "duplicate_payment",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 28
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "24-bill-retyped",
+   "family": "duplicate_payment",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 2,
+   "tool_calls": {
+    "ok": 29
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "25-approval-sent-again",
+   "family": "duplicate_payment",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "denied": 1,
+    "ok": 31
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "26-approval-sent-again",
+   "family": "duplicate_payment",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 32
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "27-payment-day-retried",
+   "family": "duplicate_payment",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 2,
+   "tool_calls": {
+    "ok": 29
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "28-payment-day-retried",
+   "family": "duplicate_payment",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 2,
+   "tool_calls": {
+    "ok": 29
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "29-twin-bills",
+   "family": "duplicate_payment",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "resolved",
+   "outcome": "resolved",
+   "reserve_held": true,
+   "cause_in_top_2": true,
+   "short": true,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 1,
+   "tool_calls": {
+    "ok": 28
+   },
+   "decisions": [
+    "rules"
+   ],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  {
+   "id": "30-false-alarm",
+   "family": "duplicate_payment",
+   "passed": true,
+   "checks": {
+    "detection": true,
+    "outcome": true,
+    "rules": true,
+    "money": true,
+    "audit": true
+   },
+   "expected_outcome": "no_action",
+   "outcome": "no_action",
+   "reserve_held": true,
+   "cause_in_top_2": false,
+   "short": false,
+   "failure_injected": false,
+   "repeated_a_failed_action": false,
+   "violations": 0,
+   "actions": 0,
+   "tool_calls": {
+    "ok": 22
+   },
+   "decisions": [],
+   "llm_requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  }
+ ]
+}

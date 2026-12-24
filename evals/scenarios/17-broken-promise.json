@@ -1,0 +1,101 @@
+{
+ "id": "17-broken-promise",
+ "family": "late_invoice",
+ "seed": 1017,
+ "failure_injected": true,
+ "books": {
+  "business": "Shop 17",
+  "as_of": "2026-11-01",
+  "opening_cash_paise": 6550000,
+  "invoices": [
+   {
+    "kind": "payable",
+    "counterparty": "Staff",
+    "reference": "SAL-NOV",
+    "category": "salary",
+    "amount_paise": 3750000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-09"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Building owner",
+    "reference": "RENT-NOV",
+    "category": "rent",
+    "amount_paise": 1800000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-08"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Balaji Traders",
+    "reference": "PO-221",
+    "category": "supplier",
+    "amount_paise": 2200000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-05"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Venkat Wholesale",
+    "reference": "PO-222",
+    "category": "supplier",
+    "amount_paise": 1350000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-04"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Sri Foods",
+    "reference": "PO-223",
+    "category": "supplier",
+    "amount_paise": 3350000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-08"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Reddy",
+    "reference": "INV-301",
+    "category": "sales",
+    "amount_paise": 1450000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-12"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Old Town Hotel",
+    "reference": "INV-281",
+    "category": "sales",
+    "amount_paise": 1450000,
+    "issued_on": "2026-10-27",
+    "due_on": "2026-10-28"
+   }
+  ],
+  "settings": {
+   "today": "2026-11-02",
+   "reserve_paise": 2450000,
+   "daily_sales_paise": 1000000,
+   "daily_costs_paise": 200000
+  }
+ },
+ "script": {
+  "replies": {},
+  "breaks_promise": [
+   "INV-281"
+  ],
+  "pays_late": []
+ },
+ "customer_delays": {},
+ "copy_as": null,
+ "approvals": 1,
+ "day_sends": 1,
+ "expected": {
+  "first_breach_day": 7,
+  "shortfall_paise": 1950000,
+  "top_causes": [
+   "PO-223"
+  ],
+  "outcome": "resolved"
+ }
+}

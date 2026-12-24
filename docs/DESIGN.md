@@ -157,7 +157,20 @@ Then the proposal's eight metrics, with its targets:
 | Recovery after an injected failure | ≥ 9 of 10 |
 | Audit completeness | 100% |
 
-These are targets, not results. They test the logic on synthetic data, not real-world accuracy.
+These are targets. The measured numbers are in [RESULTS.md](RESULTS.md). They test the logic on
+synthetic data, not real-world accuracy.
+
+**How a scenario is played.** 21 simulated days on a fresh database. A scripted owner approves
+whatever the agent recommends, so the score is the agent's and not the owner's judgement. The oracle
+in `evals/oracle.py` shares no code with the agent and tries more fixes than the agent may use (any
+delay from 1 to 7 days, any number of changes), so it can find answers the agent misses.
+
+**Changes since the freeze.** No scenario has changed. One feature was added between freezing the
+scenarios and the first scored run: the ledger now treats `PO-221`, `po 221` and `PO221` from the same
+supplier as one bill, which scenarios 23 and 24 test. Nothing was changed after the first scored run.
+
+**The known failure.** Scenario 16 can only be fixed by three changes at once. Plans are limited to
+two, to keep what the owner has to judge small, so the agent escalates instead. The limit stays.
 
 ## 5. What gets built in which phase
 

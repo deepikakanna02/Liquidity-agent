@@ -157,6 +157,31 @@ def test_the_same_bill_cannot_be_entered_twice(ledger: Ledger) -> None:
     assert ledger.balance("2000").balance_paise == 2_600_000
 
 
+@pytest.mark.parametrize(
+    ("reference", "duplicate"),
+    [
+        ("po 221", True),
+        ("PO221", True),
+        ("PO_221", True),
+        ("PO--221", True),
+        ("PO-222", False),
+        ("PO-2-21", False),
+        ("PO-221/1", False),
+    ],
+)
+def test_a_retyped_bill_is_still_the_same_bill(
+    ledger: Ledger, reference: str, duplicate: bool
+) -> None:
+    ledger.create_invoice("a", bill("PO-221", 100))
+    if duplicate:
+        with pytest.raises(Conflict, match="already exists"):
+            ledger.create_invoice("b", bill(reference, 100))
+    else:
+        ledger.create_invoice("b", bill(reference, 100))
+    other = bill(reference, 100).model_copy(update={"counterparty": "Someone else"})
+    ledger.create_invoice("c", other)
+
+
 def test_unaffordable_bill_stays_open(ledger: Ledger) -> None:
     invoice = ledger.create_invoice("bill", bill(paise=100_001)).value
     with pytest.raises(Conflict, match="insufficient funds"):
