@@ -6,6 +6,7 @@ commit together or not at all.
 
 import hashlib
 import json
+import re
 import sqlite3
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -443,18 +444,29 @@ def _post(
     return Transaction(**request.model_dump(), id=txn_id, reverses_id=reverses_id)
 
 
+def _same_name(name: str) -> str:
+    return " ".join(name.casefold().split())
+
+
+def _same_reference(reference: str) -> str:
+    """Treat PO-221, 'po 221' and PO221 as one reference, but keep INV-1-1 and INV-11 apart."""
+    text = re.sub(r"[\s_-]+", "-", reference.casefold().strip())
+    return re.sub(r"(?<=[^\W\d])-(?=\d)", "", text)
+
+
 def _create_invoice(
     conn: sqlite3.Connection, request: InvoiceIn, accrued_on: date | None = None
 ) -> Invoice:
     identity = (request.kind, request.counterparty, request.reference)
-    duplicate = conn.execute(
-        "SELECT id FROM invoices WHERE kind = ? AND counterparty = ? AND reference = ?", identity
-    ).fetchone()
-    if duplicate:
-        raise Conflict(
-            f"{request.kind} {request.reference} from {request.counterparty}"
-            f" already exists as invoice {duplicate['id']}"
-        )
+    for row in conn.execute(
+        "SELECT id, counterparty, reference FROM invoices WHERE kind = ?", (request.kind,)
+    ):
+        same_party = _same_name(row["counterparty"]) == _same_name(request.counterparty)
+        if same_party and _same_reference(row["reference"]) == _same_reference(request.reference):
+            raise Conflict(
+                f"{request.kind} {request.reference} from {request.counterparty}"
+                f" already exists as invoice {row['id']}"
+            )
     other = CATEGORY_ACCOUNT[request.category]
     debit, credit = (other, PAYABLES) if request.kind == "payable" else (RECEIVABLES, other)
     accrual = _post(
