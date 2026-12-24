@@ -11,7 +11,7 @@ import pytest
 from liquidity_agent.agent import Agent, Run
 from liquidity_agent.db import Database
 from liquidity_agent.ledger import Ledger
-from liquidity_agent.policy import LLMPolicy
+from liquidity_agent.llm import LLMPolicy
 from liquidity_agent.tools import rupees
 
 MODEL = "claude-opus-5-6"

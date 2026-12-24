@@ -14,6 +14,7 @@ from .agent import Agent, Run, ToolCall
 from .db import Database
 from .engine import Cause, Forecast, Plan
 from .ledger import Conflict, Invalid, KeyReused, Ledger, LedgerError, NotFound, Written
+from .llm import LLMPolicy
 from .models import (
     Account,
     AccountIn,
@@ -33,7 +34,7 @@ from .models import (
     TransactionIn,
     TrialBalance,
 )
-from .policy import LLMPolicy, Policy, RulePolicy
+from .policy import Policy, RulePolicy
 from .sim import DayIn, Script
 
 STATUS: dict[type[LedgerError], int] = {NotFound: 404, Conflict: 409, Invalid: 422, KeyReused: 422}

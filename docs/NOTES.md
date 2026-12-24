@@ -18,7 +18,7 @@ Pick three or four. Every number is in the table below.
   rules after two failures, tested through the real SDK against a mock server.
 
 **Backend**
-- Shipped a FastAPI service with 215 automated tests, 98% coverage and CI that fails if the
+- Shipped a FastAPI service with 216 automated tests, 98% coverage and CI that fails if the
   scenario score drops.
 - Verified the safety logic by breaking 31 rules one at a time; the tests caught all 31.
 
@@ -48,7 +48,8 @@ Measured on the development machine unless noted.
 | 24 parallel approvals of one plan | acted once |
 | Concurrent database opens that failed | 115 of 900 before the fix, 0 of 900 after |
 | Safety rules broken on purpose and caught by tests | 31 of 31 (8 ledger, 7 engine, 16 agent) |
-| Automated tests | 215 passing |
+| Dashboard load time on the development machine | 1.4 s before the SDK split, 0.6 s after |
+| Automated tests | 216 passing |
 | Coverage of the core package | 98% |
 
 The one tool call of 604 that did not work was a duplicate approval arriving at the same instant. The

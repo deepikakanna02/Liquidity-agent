@@ -6,6 +6,7 @@ from typing import Any
 import pytest
 from evals import oracle, run
 from evals.generate import build
+from evals.report import report
 
 from liquidity_agent import agent as agent_module
 from liquidity_agent import engine
@@ -118,4 +119,4 @@ def test_the_llm_cannot_be_scored_without_a_spending_limit() -> None:
 
 
 def test_the_published_results_come_from_the_stored_run() -> None:
-    assert run.REPORT.read_text("utf-8") == run.report(run.HERE / "results")
+    assert run.REPORT.read_text("utf-8") == report(run.HERE / "results")

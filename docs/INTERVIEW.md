@@ -79,6 +79,10 @@ assuming flat sales, and a trial with real shops. The current scores say nothing
   expired before the restart, the gate would have refused to record it. Now it first asks whether an
   answer already exists.
 
+- **A live demo that seemed broken.** After deploying, my own browser check timed out on the first visit.
+  The server was healthy, but the dashboard was loading the Claude SDK it never uses, on a very small CPU.
+  I moved that code into its own module and added a test that keeps it out.
+
 ## Say it straight
 
 - The 29 of 30 is for the **rule-based** policy on **synthetic** shops.

@@ -13,7 +13,7 @@ from typing import Any
 
 import plotly.graph_objects as go
 import streamlit as st
-from evals.run import ROWS, metric_text
+from evals.report import ROWS, metric_text
 
 from liquidity_agent.agent import Agent, Offer, Run
 from liquidity_agent.db import Database
