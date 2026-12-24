@@ -1,0 +1,50 @@
+[project]
+name = "liquidity-agent"
+version = "0.1.0"
+description = "Approval-gated cash-flow agent for small businesses, on a double-entry ledger"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115", "pydantic>=2.9", "uvicorn>=0.32"]
+
+[project.scripts]
+liquidity-import = "liquidity_agent.importer:main"
+
+[dependency-groups]
+dev = ["httpx2", "hypothesis>=6.115", "mypy>=1.13", "pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/liquidity_agent"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PT", "S"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S603"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+branch = true
+source = ["liquidity_agent"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true

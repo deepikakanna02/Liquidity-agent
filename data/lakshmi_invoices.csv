@@ -1,0 +1,7 @@
+kind,counterparty,reference,category,amount_rupees,issued_on,due_on
+payable,Staff,SAL-NOV,salary,38000,2026-11-01,2026-11-04
+payable,Building owner,RENT-NOV,rent,42000,2026-11-01,2026-11-05
+payable,Balaji Traders,PO-221,supplier,26000,2026-11-01,2026-11-06
+payable,Venkat Wholesale,VW-118,supplier,30000,2026-11-01,2026-11-07
+receivable,Reddy,INV-301,sales,14000,2026-11-01,2026-11-06
+receivable,Sharma,INV-302,sales,25000,2026-11-01,2026-11-09
