@@ -7,7 +7,7 @@ in the same week. Liquidity Agent forecasts 14 days of cash, finds what causes a
 a fix. The owner approves it, and only then does anything happen. If a supplier says no or a customer
 pays late, it plans again, up to three times. Normal code does all the money maths. The LLM can choose
 and explain a plan but cannot calculate, approve or act. It passes 29 of 30 test scenarios whose answers
-were worked out by a separate program.
+were worked out by a separate program, with either a rule or Google Gemini choosing.
 
 ## Demo in two minutes
 
@@ -48,6 +48,12 @@ It would make the parts that must be right unpredictable. So it reads through to
 the engine has already checked, and writes the explanation. A made-up plan or rupee amount is rejected.
 If it fails twice, a rule takes over.
 
+**Did the LLM do better than the rule?**
+No. Both pass 29 of 30, and picking plans at random passes 28.2 on average. I ran that baseline because
+the equal scores looked suspicious. The engine only offers plans that work, so the choice hardly affects
+the outcome. That is the point of the design: safety does not depend on the model. What the model adds is
+the explanation and the messages, and I have not measured their quality.
+
 **What about prompt injection, say in a supplier's name?**
 The worst it can do is make the model pick a different valid plan or write an odd message, and the owner
 sees both before approving. It has no tool that pays, approves or changes a rule.
@@ -85,6 +91,8 @@ assuming flat sales, and a trial with real shops. The current scores say nothing
 
 ## Say it straight
 
-- The 29 of 30 is for the **rule-based** policy on **synthetic** shops.
+- The 29 of 30 is on **synthetic** shops, for the rule and for Gemini. It is one Gemini run.
+- It does not show that Gemini chooses well: random choices score 28.2.
+- The live dashboard uses the rule, not an LLM.
 - The Claude integration is built and tested against a fake server. It has not been scored live.
 - Suppliers, customers and the bank are simulated.

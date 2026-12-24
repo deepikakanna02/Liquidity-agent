@@ -17,7 +17,7 @@ flowchart LR
     Client([API client]) --> API[FastAPI<br/>owner token]
     UI --> Agent
     API --> Agent[Agent<br/>saved state machine]
-    Agent --> Policy[Policy<br/>rules or Claude]
+    Agent --> Policy[Policy<br/>rules, Gemini or Claude]
     Policy -->|reads, picks a plan| Engine[Cash engine<br/>forecast, causes, plans]
     Agent -->|approved plan| Gate{Approval gate}
     Gate --> Sim[[Simulated suppliers<br/>and customers]]
@@ -54,6 +54,9 @@ own.** The model ID is configuration (`LLM_MODEL`), the key is an environment va
   back to a different Claude model is not used.
 - `claude-opus-5-6` requires 30-day data retention at Anthropic. That is fine for synthetic data and
   would need a decision before real books are used.
+- **Added later: Google Gemini**, so that a model could be scored for free. Both share one tool loop and
+  one set of checks (`model_policy.py`). Google may use free-tier data to improve its products, so the
+  free key is for synthetic data only.
 
 **Logging.** Every tool call writes one append-only row to `tool_calls`: run ID, sequence number,
 workflow state, tool, arguments, result or error, status (`ok`, `error`, `denied`), policy, model,

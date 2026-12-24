@@ -56,9 +56,19 @@ def report(folder: Path) -> str:
             own = sum(name == f["policy"] for name in decisions)
             lines += [
                 "",
-                f"`{f['policy']}` made {own} of {len(decisions)} decisions itself. The rest fell"
-                " back to the rules after it failed twice.",
+                f"`{f['policy']}` made {own} of {len(decisions)} decisions itself."
+                + (" The rest fell back to the rules." if own < len(decisions) else ""),
             ]
+    if (folder / "random.json").exists():
+        random = json.loads((folder / "random.json").read_text("utf-8"))
+        scores, of = random["passed_by_seed"], random["scenarios"]
+        lines += [
+            "",
+            f"Picking plans at random passes {sum(scores) / len(scores):.1f} of {of} on average"
+            f" ({min(scores)} to {max(scores)} over {len(scores)} tries). The engine only offers"
+            " plans that hold the reserve, so these scores show that the whole system is safe and"
+            " correct. They do not show that one way of choosing is better than another.",
+        ]
     if not (folder / "llm.json").exists():
         lines += ["", "The Claude policy has not been scored."]
     for f in found:

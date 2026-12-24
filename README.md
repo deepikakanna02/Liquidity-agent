@@ -20,9 +20,14 @@ The live demo is on free hosting, so the first visit can take a minute to wake i
 
 ## Results
 
-**29 of 30 seeded scenarios pass (96.7%)** with the rule-based policy. A separate program that shares no
+**29 of 30 seeded scenarios pass (96.7%)**, both with the rule-based policy and with Google Gemini
+(`gemini-3.5-flash-lite`) choosing the plans. A separate program that shares no
 code with the agent worked out the right answers before the first run. The scenarios are synthetic, so
-this is not real-world accuracy. The Claude policy is built but has not been scored.
+this is not real-world accuracy.
+
+Picking plans at random passes 28.2 on average, because the engine only offers plans that work. So the
+score shows that the whole system is safe and correct, not that Gemini chooses better than a rule. The
+Claude policy is built but has not been scored. Details: [docs/RESULTS.md](docs/RESULTS.md).
 
 ## How it works
 
@@ -32,7 +37,7 @@ flowchart LR
     Client([API client]) --> API[FastAPI<br/>owner token]
     UI --> Agent
     API --> Agent[Agent<br/>saved state machine]
-    Agent --> Policy[Policy<br/>rules or Claude]
+    Agent --> Policy[Policy<br/>rules, Gemini or Claude]
     Policy -->|reads, picks a plan| Engine[Cash engine<br/>forecast, causes, plans]
     Agent -->|approved plan| Gate{Approval gate}
     Gate --> Sim[[Simulated suppliers<br/>and customers]]
@@ -41,7 +46,7 @@ flowchart LR
     Gate --> DB
 ```
 
-Code does all the money maths. Claude, when switched on, can only pick one of the plans the engine has
+Code does all the money maths. A model, when switched on, can only pick one of the plans the engine has
 already checked, explain it and draft the messages. All data is synthetic and every supplier, customer
 and bank is simulated.
 
@@ -77,7 +82,8 @@ curl -H "$auth" -X POST localhost:8000/runs/1/approval \
 and moves no money.
 
 By default plans are chosen by rule, which is free. Set `AGENT_POLICY=llm` and `ANTHROPIC_API_KEY` to
-have Claude choose, explain and draft the messages; that costs money per run. See
+have Claude choose, explain and draft the messages; that costs money per run. `AGENT_POLICY=gemini`
+uses Google Gemini, which is free within the limits of a key without billing. See
 [.env.example](.env.example).
 
 ## Check it
@@ -85,4 +91,5 @@ have Claude choose, explain and draft the messages; that costs money per run. Se
 ```sh
 uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest -n auto --cov
 uv run python -m evals.run   # plays and scores the 30 scenarios, free
+uv run python -m evals.baseline   # scores random choices, for comparison
 ```
