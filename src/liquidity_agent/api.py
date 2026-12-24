@@ -9,7 +9,7 @@ import anthropic
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
 
-from . import engine
+from . import engine, gemini
 from .agent import Agent, Run, ToolCall
 from .db import Database
 from .engine import Cause, Forecast, Plan
@@ -81,12 +81,15 @@ def _reply[T](written: Written[T], response: Response) -> T:
 
 
 def policy_from_env() -> Policy:
-    """Rules unless AGENT_POLICY=llm, so that a stray API key never causes spending."""
+    """Rules unless AGENT_POLICY says otherwise, so that a stray API key never causes spending."""
     name = os.environ.get("AGENT_POLICY", "rules")
     if name == "rules":
         return RulePolicy()
+    if name == "gemini":
+        http = gemini.client(os.environ["GEMINI_API_KEY"])
+        return gemini.GeminiPolicy(http, os.environ["GEMINI_MODEL"])
     if name != "llm":
-        raise RuntimeError("AGENT_POLICY must be 'rules' or 'llm'")
+        raise RuntimeError("AGENT_POLICY must be 'rules', 'llm' or 'gemini'")
     return LLMPolicy(anthropic.Anthropic(), os.environ.get("LLM_MODEL", "claude-opus-5-6"))
 
 

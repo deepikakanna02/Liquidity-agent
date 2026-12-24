@@ -30,7 +30,7 @@ def report(folder: Path) -> str:
     """docs/RESULTS.md, one column per policy. Results of different policies are never combined."""
     found = [
         json.loads((folder / f"{name}.json").read_text("utf-8"))
-        for name in ("rules", "llm")
+        for name in ("rules", "llm", "gemini")
         if (folder / f"{name}.json").exists()
     ]
     lines = [
@@ -50,8 +50,17 @@ def report(folder: Path) -> str:
     for key, label, target in ROWS:
         cells = " | ".join(metric_text(f["summary"][key]) for f in found)
         lines.append(f"| {label} | {target} | {cells} |")
-    if len(found) == 1:
-        lines += ["", "The LLM policy has not been scored."]
+    for f in found:
+        if f["policy"] != "rules":
+            decisions = [name for s in f["scenarios"] for name in s["decisions"]]
+            own = sum(name == f["policy"] for name in decisions)
+            lines += [
+                "",
+                f"`{f['policy']}` made {own} of {len(decisions)} decisions itself. The rest fell"
+                " back to the rules after it failed twice.",
+            ]
+    if not (folder / "llm.json").exists():
+        lines += ["", "The Claude policy has not been scored."]
     for f in found:
         failed = [s for s in f["scenarios"] if not s["passed"]]
         lines += ["", f"## Failures with `{f['policy']}`", ""]
