@@ -13,7 +13,7 @@ from datetime import UTC, date, datetime
 
 from pydantic import BaseModel
 
-from .db import Database
+from .db import Database, Joined
 from .models import (
     Account,
     AccountIn,
@@ -76,7 +76,7 @@ class Written[T]:
 
 
 class Ledger:
-    def __init__(self, db: Database) -> None:
+    def __init__(self, db: Database | Joined) -> None:
         self.db = db
 
     # --- writes ---
@@ -91,14 +91,14 @@ class Ledger:
             )
             return Account(**request.model_dump())
 
-        return self._once(key, "create_account", request, Account, work)
+        return self.once(key, "create_account", request, Account, work)
 
     def post(self, key: str, request: TransactionIn) -> Written[Transaction]:
         def work(conn: sqlite3.Connection) -> Transaction:
             _refuse_control_accounts(conn, request.lines)
             return _post(conn, request)
 
-        return self._once(key, "post", request, Transaction, work)
+        return self.once(key, "post", request, Transaction, work)
 
     def reverse(self, key: str, txn_id: int, request: ReversalIn) -> Written[Transaction]:
         def work(conn: sqlite3.Connection) -> Transaction:
@@ -119,10 +119,10 @@ class Ledger:
             )
             return _post(conn, entry, reverses_id=txn_id)
 
-        return self._once(key, f"reverse:{txn_id}", request, Transaction, work)
+        return self.once(key, f"reverse:{txn_id}", request, Transaction, work)
 
     def create_invoice(self, key: str, request: InvoiceIn) -> Written[Invoice]:
-        return self._once(
+        return self.once(
             key, "create_invoice", request, Invoice, lambda conn: _create_invoice(conn, request)
         )
 
@@ -149,7 +149,7 @@ class Ledger:
             )
             return _load_invoice(conn, invoice_id)
 
-        return self._once(key, f"settle_invoice:{invoice_id}", request, Invoice, work)
+        return self.once(key, f"settle_invoice:{invoice_id}", request, Invoice, work)
 
     def move_due_date(self, key: str, invoice_id: int, request: DueDateIn) -> Written[Invoice]:
         """Record an agreed new due date. Any earlier promise is dropped."""
@@ -165,7 +165,7 @@ class Ledger:
             )
             return _load_invoice(conn, invoice_id)
 
-        return self._once(key, f"move_due_date:{invoice_id}", request, Invoice, work)
+        return self.once(key, f"move_due_date:{invoice_id}", request, Invoice, work)
 
     def record_promise(self, key: str, invoice_id: int, request: PromiseIn) -> Written[Invoice]:
         """Note when a customer says they will pay. This moves no money."""
@@ -179,7 +179,7 @@ class Ledger:
             )
             return _load_invoice(conn, invoice_id)
 
-        return self._once(key, f"record_promise:{invoice_id}", request, Invoice, work)
+        return self.once(key, f"record_promise:{invoice_id}", request, Invoice, work)
 
     def split_invoice(self, key: str, invoice_id: int, request: SplitIn) -> Written[SplitResult]:
         """Void a bill and replace it with two that add up to it."""
@@ -230,14 +230,14 @@ class Ledger:
                 parts.append(_load_invoice(conn, new.id))
             return SplitResult(first=parts[0], rest=parts[1])
 
-        return self._once(key, f"split_invoice:{invoice_id}", request, SplitResult, work)
+        return self.once(key, f"split_invoice:{invoice_id}", request, SplitResult, work)
 
     def save_settings(self, key: str, request: Settings) -> Written[Settings]:
         def work(conn: sqlite3.Connection) -> Settings:
             _save_settings(conn, request)
             return request
 
-        return self._once(key, "save_settings", request, Settings, work)
+        return self.once(key, "save_settings", request, Settings, work)
 
     def import_books(self, key: str, request: BooksIn) -> Written[ImportResult]:
         """Load opening cash and invoices into an empty ledger, all or nothing."""
@@ -256,9 +256,9 @@ class Ledger:
                 business=request.business, opening_txn_id=opening.id, invoice_ids=ids
             )
 
-        return self._once(key, "import_books", request, ImportResult, work)
+        return self.once(key, "import_books", request, ImportResult, work)
 
-    def _once[T: BaseModel](
+    def once[T: BaseModel](
         self,
         key: str,
         operation: str,
