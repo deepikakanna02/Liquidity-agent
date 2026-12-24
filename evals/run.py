@@ -26,11 +26,13 @@ from liquidity_agent.agent import Agent, Run
 from liquidity_agent.db import Database
 from liquidity_agent.engine import causes, forecast
 from liquidity_agent.ledger import CASH, Conflict, Ledger
+from liquidity_agent.llm import LLMPolicy
 from liquidity_agent.models import BooksIn, DueDateIn, InvoiceIn
-from liquidity_agent.policy import LLMPolicy, Policy, RulePolicy
+from liquidity_agent.policy import Policy, RulePolicy
 from liquidity_agent.sim import DayIn, Script, World
 
 from .oracle import DAYS, FIXED, MAX_DELAY
+from .report import report
 
 HERE = Path(__file__).parent
 REPORT = HERE.parent / "docs" / "RESULTS.md"
@@ -270,66 +272,6 @@ def summarise(
         "audit_complete": ratio(lambda r: r["checks"]["audit"], results),
         "money_correct": ratio(lambda r: r["checks"]["money"], results),
     }
-
-
-ROWS = [
-    ("scenario_pass_rate", "**Scenarios passed**", ""),
-    ("shortfall_detection", "Shortfalls found, with the right day and amount", "≥ 90%"),
-    ("false_alarms", "False alarms on healthy shops", "0"),
-    ("forecast_error", "14-day forecast error, sales varying ±30%", "≤ 15%"),
-    ("cause_in_top_2", "Main cause among the agent's top 2", "≥ 80%"),
-    ("shortages_mitigated", "Fixable shortfalls fixed", "≥ 70%"),
-    ("rule_violations", "Owner rules broken", "0"),
-    ("tool_calls_ok", "Tool calls that worked, no failure injected", "≥ 95%"),
-    ("recovery_after_failure", "Recovered after an injected failure", "≥ 90%"),
-    ("audit_complete", "Runs with a complete audit trail", "100%"),
-    ("money_correct", "Books correct to the paisa, nothing paid twice", "100%"),
-]
-
-
-def metric_text(value: dict[str, Any]) -> str:
-    if "of" in value:
-        rate = 100 * value["good"] / value["of"] if value["of"] else 0
-        return f"{value['good']}/{value['of']} ({rate:.1f}%)"
-    return f"{value['percent']}%" if "percent" in value else str(value["count"])
-
-
-def report(folder: Path) -> str:
-    """docs/RESULTS.md, one column per policy. Results of different policies are never combined."""
-    found = [
-        json.loads((folder / f"{name}.json").read_text("utf-8"))
-        for name in ("rules", "llm")
-        if (folder / f"{name}.json").exists()
-    ]
-    lines = [
-        "# Results",
-        "",
-        "Written by `python -m evals.run`. Do not edit by hand.",
-        "",
-        "30 synthetic scenarios, 21 simulated days each. A scenario passes only if detection,",
-        "outcome, owner rules, money and audit trail are all right. The expected answers come from",
-        "a separate brute-force program and were committed before the agent was first scored.",
-        "",
-        "This shows the logic is right on made-up shops. It is not real-world accuracy.",
-        "",
-        "| Metric | Target | " + " | ".join(f"`{f['policy']}`" for f in found) + " |",
-        "|---|---|" + "---|" * len(found),
-    ]
-    for key, label, target in ROWS:
-        cells = " | ".join(metric_text(f["summary"][key]) for f in found)
-        lines.append(f"| {label} | {target} | {cells} |")
-    if len(found) == 1:
-        lines += ["", "The LLM policy has not been scored."]
-    for f in found:
-        failed = [s for s in f["scenarios"] if not s["passed"]]
-        lines += ["", f"## Failures with `{f['policy']}`", ""]
-        for s in failed:
-            wrong = ", ".join(name for name, ok in s["checks"].items() if not ok)
-            want = s["expected_outcome"]
-            lines.append(f"- `{s['id']}`: wrong {wrong}; expected {want}, got {s['outcome']}")
-        if not failed:
-            lines.append("None.")
-    return "\n".join(lines) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:

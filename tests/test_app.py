@@ -1,5 +1,7 @@
 """Clicks through the dashboard without a browser."""
 
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -29,6 +31,13 @@ def click(app: AppTest, label: str, which: int = 0) -> AppTest:
 @pytest.fixture
 def app() -> AppTest:
     return AppTest.from_file(APP, default_timeout=30).run()
+
+
+def test_the_dashboard_does_not_load_the_model_sdk() -> None:
+    """It never uses it, and on the free server loading it made the first visit very slow."""
+    code = "import sys, app; sys.exit('anthropic' in sys.modules)"
+    root = Path(APP).parent
+    subprocess.run([sys.executable, "-c", code], cwd=root, check=True, capture_output=True)
 
 
 def test_overview_states_the_problem(app: AppTest) -> None:
