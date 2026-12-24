@@ -1,0 +1,111 @@
+{
+ "id": "14-announced-delay",
+ "family": "late_invoice",
+ "seed": 1014,
+ "failure_injected": false,
+ "books": {
+  "business": "Shop 14",
+  "as_of": "2026-11-01",
+  "opening_cash_paise": 6650000,
+  "invoices": [
+   {
+    "kind": "payable",
+    "counterparty": "Staff",
+    "reference": "SAL-NOV",
+    "category": "salary",
+    "amount_paise": 3600000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-03"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Building owner",
+    "reference": "RENT-NOV",
+    "category": "rent",
+    "amount_paise": 2250000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-07"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Balaji Traders",
+    "reference": "PO-221",
+    "category": "supplier",
+    "amount_paise": 1100000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-10"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Venkat Wholesale",
+    "reference": "PO-222",
+    "category": "supplier",
+    "amount_paise": 2350000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-14"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Sri Foods",
+    "reference": "PO-223",
+    "category": "supplier",
+    "amount_paise": 2950000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-13"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Signboard repairs",
+    "reference": "MISC-1",
+    "category": "other",
+    "amount_paise": 1100000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-11"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Reddy",
+    "reference": "INV-301",
+    "category": "sales",
+    "amount_paise": 1600000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-10"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Sharma",
+    "reference": "INV-302",
+    "category": "sales",
+    "amount_paise": 2650000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-11"
+   }
+  ],
+  "settings": {
+   "today": "2026-11-02",
+   "reserve_paise": 2850000,
+   "daily_sales_paise": 600000,
+   "daily_costs_paise": 200000
+  }
+ },
+ "script": {
+  "replies": {},
+  "breaks_promise": [],
+  "pays_late": []
+ },
+ "customer_delays": {
+  "INV-301": "2026-11-15",
+  "INV-302": "2026-11-16"
+ },
+ "copy_as": null,
+ "approvals": 1,
+ "day_sends": 1,
+ "expected": {
+  "first_breach_day": 12,
+  "shortfall_paise": 100000,
+  "top_causes": [
+   "SAL-NOV"
+  ],
+  "outcome": "resolved"
+ }
+}

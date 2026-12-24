@@ -1,0 +1,106 @@
+{
+ "id": "05-supplier-refuses",
+ "family": "cash_crunch",
+ "seed": 1005,
+ "failure_injected": true,
+ "books": {
+  "business": "Shop 5",
+  "as_of": "2026-11-01",
+  "opening_cash_paise": 7900000,
+  "invoices": [
+   {
+    "kind": "payable",
+    "counterparty": "Staff",
+    "reference": "SAL-NOV",
+    "category": "salary",
+    "amount_paise": 3700000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-08"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Building owner",
+    "reference": "RENT-NOV",
+    "category": "rent",
+    "amount_paise": 3250000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-07"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Balaji Traders",
+    "reference": "PO-221",
+    "category": "supplier",
+    "amount_paise": 3950000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-13"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Venkat Wholesale",
+    "reference": "PO-222",
+    "category": "supplier",
+    "amount_paise": 2950000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-13"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Sri Foods",
+    "reference": "PO-223",
+    "category": "supplier",
+    "amount_paise": 2000000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-10"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Reddy",
+    "reference": "INV-301",
+    "category": "sales",
+    "amount_paise": 1800000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-07"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Sharma",
+    "reference": "INV-302",
+    "category": "sales",
+    "amount_paise": 2100000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-11"
+   }
+  ],
+  "settings": {
+   "today": "2026-11-02",
+   "reserve_paise": 1650000,
+   "daily_sales_paise": 650000,
+   "daily_costs_paise": 200000
+  }
+ },
+ "script": {
+  "replies": {
+   "delay_payment:PO-221": [
+    "rejected"
+   ],
+   "split_payment:PO-221": [
+    "rejected"
+   ]
+  },
+  "breaks_promise": [],
+  "pays_late": []
+ },
+ "customer_delays": {},
+ "copy_as": null,
+ "approvals": 1,
+ "day_sends": 1,
+ "expected": {
+  "first_breach_day": 11,
+  "shortfall_paise": 300000,
+  "top_causes": [
+   "SAL-NOV"
+  ],
+  "outcome": "resolved"
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "id": "29-twin-bills",
+ "family": "duplicate_payment",
+ "seed": 1029,
+ "failure_injected": false,
+ "books": {
+  "business": "Shop 29",
+  "as_of": "2026-11-01",
+  "opening_cash_paise": 8100000,
+  "invoices": [
+   {
+    "kind": "payable",
+    "counterparty": "Staff",
+    "reference": "SAL-NOV",
+    "category": "salary",
+    "amount_paise": 2650000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-09"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Building owner",
+    "reference": "RENT-NOV",
+    "category": "rent",
+    "amount_paise": 2250000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-09"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Balaji Traders",
+    "reference": "PO-221",
+    "category": "supplier",
+    "amount_paise": 3850000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-04"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Balaji Traders",
+    "reference": "PO-222",
+    "category": "supplier",
+    "amount_paise": 3850000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-04"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Reddy",
+    "reference": "INV-301",
+    "category": "sales",
+    "amount_paise": 1050000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-09"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Sharma",
+    "reference": "INV-302",
+    "category": "sales",
+    "amount_paise": 2450000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-10"
+   }
+  ],
+  "settings": {
+   "today": "2026-11-02",
+   "reserve_paise": 2200000,
+   "daily_sales_paise": 600000,
+   "daily_costs_paise": 200000
+  }
+ },
+ "script": {
+  "replies": {},
+  "breaks_promise": [],
+  "pays_late": []
+ },
+ "customer_delays": {},
+ "copy_as": null,
+ "approvals": 1,
+ "day_sends": 1,
+ "expected": {
+  "first_breach_day": 2,
+  "shortfall_paise": 2450000,
+  "top_causes": [
+   "PO-221",
+   "PO-222"
+  ],
+  "outcome": "resolved"
+ }
+}

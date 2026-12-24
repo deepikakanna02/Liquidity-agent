@@ -1,0 +1,81 @@
+{
+ "id": "02-plain",
+ "family": "cash_crunch",
+ "seed": 1002,
+ "failure_injected": false,
+ "books": {
+  "business": "Shop 2",
+  "as_of": "2026-11-01",
+  "opening_cash_paise": 6150000,
+  "invoices": [
+   {
+    "kind": "payable",
+    "counterparty": "Staff",
+    "reference": "SAL-NOV",
+    "category": "salary",
+    "amount_paise": 3250000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-07"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Building owner",
+    "reference": "RENT-NOV",
+    "category": "rent",
+    "amount_paise": 1750000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-08"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Balaji Traders",
+    "reference": "PO-221",
+    "category": "supplier",
+    "amount_paise": 3600000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-12"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Venkat Wholesale",
+    "reference": "PO-222",
+    "category": "supplier",
+    "amount_paise": 1950000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-10"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Reddy",
+    "reference": "INV-301",
+    "category": "sales",
+    "amount_paise": 2200000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-13"
+   }
+  ],
+  "settings": {
+   "today": "2026-11-02",
+   "reserve_paise": 2800000,
+   "daily_sales_paise": 850000,
+   "daily_costs_paise": 200000
+  }
+ },
+ "script": {
+  "replies": {},
+  "breaks_promise": [],
+  "pays_late": []
+ },
+ "customer_delays": {},
+ "copy_as": null,
+ "approvals": 1,
+ "day_sends": 1,
+ "expected": {
+  "first_breach_day": 10,
+  "shortfall_paise": 50000,
+  "top_causes": [
+   "SAL-NOV"
+  ],
+  "outcome": "resolved"
+ }
+}

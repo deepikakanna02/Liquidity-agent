@@ -1,0 +1,99 @@
+{
+ "id": "27-payment-day-retried",
+ "family": "duplicate_payment",
+ "seed": 1027,
+ "failure_injected": false,
+ "books": {
+  "business": "Shop 27",
+  "as_of": "2026-11-01",
+  "opening_cash_paise": 7100000,
+  "invoices": [
+   {
+    "kind": "payable",
+    "counterparty": "Staff",
+    "reference": "SAL-NOV",
+    "category": "salary",
+    "amount_paise": 3000000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-09"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Building owner",
+    "reference": "RENT-NOV",
+    "category": "rent",
+    "amount_paise": 3550000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-03"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Balaji Traders",
+    "reference": "PO-221",
+    "category": "supplier",
+    "amount_paise": 1100000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-14"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Venkat Wholesale",
+    "reference": "PO-222",
+    "category": "supplier",
+    "amount_paise": 2600000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-13"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Sri Foods",
+    "reference": "PO-223",
+    "category": "supplier",
+    "amount_paise": 2750000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-06"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Signboard repairs",
+    "reference": "MISC-1",
+    "category": "other",
+    "amount_paise": 950000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-05"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Reddy",
+    "reference": "INV-301",
+    "category": "sales",
+    "amount_paise": 1250000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-06"
+   }
+  ],
+  "settings": {
+   "today": "2026-11-02",
+   "reserve_paise": 2950000,
+   "daily_sales_paise": 750000,
+   "daily_costs_paise": 200000
+  }
+ },
+ "script": {
+  "replies": {},
+  "breaks_promise": [],
+  "pays_late": []
+ },
+ "customer_delays": {},
+ "copy_as": null,
+ "approvals": 1,
+ "day_sends": 3,
+ "expected": {
+  "first_breach_day": 7,
+  "shortfall_paise": 1400000,
+  "top_causes": [
+   "RENT-NOV"
+  ],
+  "outcome": "resolved"
+ }
+}

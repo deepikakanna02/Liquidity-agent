@@ -1,0 +1,98 @@
+{
+ "id": "07-flaky-tool",
+ "family": "cash_crunch",
+ "seed": 1007,
+ "failure_injected": true,
+ "books": {
+  "business": "Shop 7",
+  "as_of": "2026-11-01",
+  "opening_cash_paise": 6200000,
+  "invoices": [
+   {
+    "kind": "payable",
+    "counterparty": "Staff",
+    "reference": "SAL-NOV",
+    "category": "salary",
+    "amount_paise": 2950000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-05"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Building owner",
+    "reference": "RENT-NOV",
+    "category": "rent",
+    "amount_paise": 2200000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-03"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Balaji Traders",
+    "reference": "PO-221",
+    "category": "supplier",
+    "amount_paise": 3000000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-07"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Venkat Wholesale",
+    "reference": "PO-222",
+    "category": "supplier",
+    "amount_paise": 2750000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-04"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Reddy",
+    "reference": "INV-301",
+    "category": "sales",
+    "amount_paise": 1700000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-13"
+   }
+  ],
+  "settings": {
+   "today": "2026-11-02",
+   "reserve_paise": 2150000,
+   "daily_sales_paise": 600000,
+   "daily_costs_paise": 200000
+  }
+ },
+ "script": {
+  "replies": {
+   "delay_payment:PO-221": [
+    "error",
+    "accepted"
+   ],
+   "split_payment:PO-221": [
+    "error",
+    "accepted"
+   ],
+   "delay_payment:PO-222": [
+    "error",
+    "accepted"
+   ],
+   "split_payment:PO-222": [
+    "error",
+    "accepted"
+   ]
+  },
+  "breaks_promise": [],
+  "pays_late": []
+ },
+ "customer_delays": {},
+ "copy_as": null,
+ "approvals": 1,
+ "day_sends": 1,
+ "expected": {
+  "first_breach_day": 3,
+  "shortfall_paise": 4450000,
+  "top_causes": [
+   "SAL-NOV"
+  ],
+  "outcome": "resolved"
+ }
+}

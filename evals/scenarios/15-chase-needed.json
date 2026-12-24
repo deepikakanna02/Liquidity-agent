@@ -1,0 +1,90 @@
+{
+ "id": "15-chase-needed",
+ "family": "late_invoice",
+ "seed": 1015,
+ "failure_injected": false,
+ "books": {
+  "business": "Shop 15",
+  "as_of": "2026-11-01",
+  "opening_cash_paise": 6400000,
+  "invoices": [
+   {
+    "kind": "payable",
+    "counterparty": "Staff",
+    "reference": "SAL-NOV",
+    "category": "salary",
+    "amount_paise": 2700000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-05"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Building owner",
+    "reference": "RENT-NOV",
+    "category": "rent",
+    "amount_paise": 4200000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-05"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Balaji Traders",
+    "reference": "PO-221",
+    "category": "supplier",
+    "amount_paise": 3200000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-14"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Venkat Wholesale",
+    "reference": "PO-222",
+    "category": "supplier",
+    "amount_paise": 3450000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-12"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Reddy",
+    "reference": "INV-301",
+    "category": "sales",
+    "amount_paise": 1950000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-11"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Old Town Hotel",
+    "reference": "INV-281",
+    "category": "sales",
+    "amount_paise": 850000,
+    "issued_on": "2026-10-21",
+    "due_on": "2026-10-22"
+   }
+  ],
+  "settings": {
+   "today": "2026-11-02",
+   "reserve_paise": 2700000,
+   "daily_sales_paise": 950000,
+   "daily_costs_paise": 200000
+  }
+ },
+ "script": {
+  "replies": {},
+  "breaks_promise": [],
+  "pays_late": []
+ },
+ "customer_delays": {},
+ "copy_as": null,
+ "approvals": 1,
+ "day_sends": 1,
+ "expected": {
+  "first_breach_day": 3,
+  "shortfall_paise": 200000,
+  "top_causes": [
+   "RENT-NOV"
+  ],
+  "outcome": "resolved"
+ }
+}

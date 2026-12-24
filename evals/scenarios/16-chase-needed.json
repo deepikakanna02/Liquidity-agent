@@ -1,0 +1,99 @@
+{
+ "id": "16-chase-needed",
+ "family": "late_invoice",
+ "seed": 1016,
+ "failure_injected": false,
+ "books": {
+  "business": "Shop 16",
+  "as_of": "2026-11-01",
+  "opening_cash_paise": 7250000,
+  "invoices": [
+   {
+    "kind": "payable",
+    "counterparty": "Staff",
+    "reference": "SAL-NOV",
+    "category": "salary",
+    "amount_paise": 3250000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-03"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Building owner",
+    "reference": "RENT-NOV",
+    "category": "rent",
+    "amount_paise": 3900000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-04"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Balaji Traders",
+    "reference": "PO-221",
+    "category": "supplier",
+    "amount_paise": 2500000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-04"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Venkat Wholesale",
+    "reference": "PO-222",
+    "category": "supplier",
+    "amount_paise": 3400000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-13"
+   },
+   {
+    "kind": "payable",
+    "counterparty": "Signboard repairs",
+    "reference": "MISC-1",
+    "category": "other",
+    "amount_paise": 850000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-11"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Reddy",
+    "reference": "INV-301",
+    "category": "sales",
+    "amount_paise": 1400000,
+    "issued_on": "2026-11-01",
+    "due_on": "2026-11-13"
+   },
+   {
+    "kind": "receivable",
+    "counterparty": "Old Town Hotel",
+    "reference": "INV-281",
+    "category": "sales",
+    "amount_paise": 2300000,
+    "issued_on": "2026-10-27",
+    "due_on": "2026-10-28"
+   }
+  ],
+  "settings": {
+   "today": "2026-11-02",
+   "reserve_paise": 2500000,
+   "daily_sales_paise": 600000,
+   "daily_costs_paise": 200000
+  }
+ },
+ "script": {
+  "replies": {},
+  "breaks_promise": [],
+  "pays_late": []
+ },
+ "customer_delays": {},
+ "copy_as": null,
+ "approvals": 1,
+ "day_sends": 1,
+ "expected": {
+  "first_breach_day": 2,
+  "shortfall_paise": 3700000,
+  "top_causes": [
+   "RENT-NOV"
+  ],
+  "outcome": "resolved"
+ }
+}
