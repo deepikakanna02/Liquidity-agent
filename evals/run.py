@@ -287,7 +287,7 @@ ROWS = [
 ]
 
 
-def _cell(value: dict[str, Any]) -> str:
+def metric_text(value: dict[str, Any]) -> str:
     if "of" in value:
         rate = 100 * value["good"] / value["of"] if value["of"] else 0
         return f"{value['good']}/{value['of']} ({rate:.1f}%)"
@@ -316,7 +316,7 @@ def report(folder: Path) -> str:
         "|---|---|" + "---|" * len(found),
     ]
     for key, label, target in ROWS:
-        cells = " | ".join(_cell(f["summary"][key]) for f in found)
+        cells = " | ".join(metric_text(f["summary"][key]) for f in found)
         lines.append(f"| {label} | {target} | {cells} |")
     if len(found) == 1:
         lines += ["", "The LLM policy has not been scored."]
