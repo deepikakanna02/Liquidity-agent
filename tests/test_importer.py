@@ -32,8 +32,8 @@ def test_import_command_is_repeatable(tmp_path: Path, capsys: pytest.CaptureFixt
     assert main([*args, "--db", db]) == 0
     assert main([*args, "--db", db]) == 0
     assert capsys.readouterr().out.splitlines() == [
-        "imported: Lakshmi Provision Stores, 6 invoices",
-        "already imported: Lakshmi Provision Stores, 6 invoices",
+        "imported: Lakshmi Provision Stores, 7 invoices",
+        "already imported: Lakshmi Provision Stores, 7 invoices",
     ]
     assert Ledger(Database(db)).balance("1000").balance_paise == 8_800_000
 

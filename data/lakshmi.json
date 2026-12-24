@@ -1,5 +1,12 @@
 {
   "business": "Lakshmi Provision Stores",
   "as_of": "2026-11-01",
-  "opening_cash_rupees": "88000"
+  "opening_cash_rupees": "88000",
+  "settings": {
+    "today": "2026-11-02",
+    "reserve_rupees": "25000",
+    "daily_sales_rupees": "9000",
+    "daily_costs_rupees": "2000",
+    "never_delay": ["rent", "salary"]
+  }
 }
