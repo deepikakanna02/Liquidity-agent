@@ -19,7 +19,7 @@ Pick three or four. Every number is in the table below.
 - Added Claude and Gemini behind one tool loop, with a rule-based fallback after two failures.
 
 **Backend**
-- Shipped a FastAPI service with 232 automated tests, 99% coverage and CI that fails if the
+- Shipped a FastAPI service with 232 automated tests, 98% coverage and CI that fails if the
   scenario score drops.
 - Verified the safety logic by breaking 31 rules one at a time; the tests caught all 31.
 
@@ -57,7 +57,7 @@ Measured on the development machine unless noted.
 | Safety rules broken on purpose and caught by tests | 31 of 31 (8 ledger, 7 engine, 16 agent) |
 | Dashboard load time on the development machine | 1.4 s before the SDK split, 0.6 s after |
 | Automated tests | 232 passing |
-| Coverage of the core package | 99% |
+| Coverage of the core package | 98% |
 
 The one tool call of 604 with rules that did not work was a duplicate approval arriving at the same instant. The
 gate refused it, as it should. Between one and two are refused per run, depending on timing.
