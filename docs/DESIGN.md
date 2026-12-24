@@ -43,10 +43,15 @@ own.** The model ID is configuration (`LLM_MODEL`), the key is an environment va
   machine must decide which tools exist at each step, and the gate must sit between a proposal
   and its execution.
 - The LLM reads the forecast and causes through tools, picks among plans the engine has already
-  validated, drafts messages and explains. A plan ID the engine did not produce is rejected.
+  validated, drafts messages and explains. A plan ID the engine did not produce is rejected, and so
+  is any rupee amount in its text that did not come from a tool.
+- It is off by default (`AGENT_POLICY=rules`), so a stray API key never causes spending.
 - **Fallback:** if there is no key, the API fails twice, or the model refuses or returns something
   invalid, a rule-based policy takes the top-ranked plan. Every run records which policy decided.
-  Results from the two are never mixed in one number.
+  Results from the two are never mixed in one number. For the same reason the SDK's option to fall
+  back to a different Claude model is not used.
+- `claude-opus-5-6` requires 30-day data retention at Anthropic. That is fine for synthetic data and
+  would need a decision before real books are used.
 
 **Logging.** Every tool call writes one append-only row to `tool_calls`: run ID, sequence number,
 workflow state, tool, arguments, result or error, status (`ok`, `error`, `denied`), policy, model,
@@ -62,6 +67,8 @@ too. Secrets are never tool arguments, so they never reach the log.
 | `entries` | Signed lines of a transaction: **debit positive, credit negative** |
 | `invoices` | Dated payables and receivables, linked to their accrual and settlement transactions |
 | `settings` | Simulated date, daily sales and costs, and the owner's rules |
+| `runs`, `plans`, `approvals`, `actions` | What was offered, approved and done |
+| `tool_calls`, `llm_requests`, `events` | Append-only logs |
 | `idempotency_keys` | Key → request hash and stored response |
 
 - **Integer paise.** No floats anywhere. ₹88,000 is `8800000`.
@@ -102,14 +109,23 @@ claims the action. All of these must hold:
 2. It names this exact plan: the hash of the plan's actions matches what the owner saw.
 3. **The numbers have not changed.** The data version the plan was built on equals the current one.
    Our own steps in the same approved plan are the one permitted change.
-4. The approval has not expired (default 30 minutes) or been revoked.
+4. The approval has not expired (default 30 minutes).
 5. The action belongs to that plan and has not already run; its idempotency key is derived from
    plan and action.
 6. Owner rules still pass on a fresh simulation: reserve held, rent and salary never delayed.
 7. The tool is allowed in the current workflow state.
 
 Any failure means nothing runs, and the refusal is logged with its reason. The LLM has no tool
-that can approve.
+that can approve. Every endpoint except `/health` needs the owner's token (`OWNER_TOKEN`), and the
+operations that change a bill have no endpoint of their own.
+
+**Crashes.** The claim commits before the counterparty is asked, and the request carries a key made
+from run, round and step, so asking again returns the same answer. If the process dies after the
+counterparty answered, the answer is recorded on restart even if the approval has expired since: the
+agreement already exists. If nobody was asked yet, every check runs again.
+
+Starting, approving and declining a run need no idempotency key, because each is tied to one run and
+one plan and repeating it changes nothing.
 
 ## 4. Scenarios: seeding and scoring
 
@@ -178,6 +194,7 @@ which phase 2 must match exactly.
 
 ## Known limits
 
+- There is one owner with one shared token, not user accounts.
 - SQLite allows one writer at a time. That suits one shop; many tenants would need Postgres.
 - The no-overdraft rule checks total cash, not the balance on each past date, so a backdated
   payment could make an earlier day look negative.

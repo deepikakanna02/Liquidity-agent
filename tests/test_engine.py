@@ -5,9 +5,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from liquidity_agent.db import Database
 from liquidity_agent.engine import Action, causes, forecast, plan_id, plans, rule_violations
-from liquidity_agent.importer import load_books
 from liquidity_agent.ledger import Ledger
 from liquidity_agent.models import (
     DueDateIn,
@@ -24,13 +22,6 @@ RUPEE = 100
 
 def nov(day: int) -> date:
     return date(2026, 11, day)
-
-
-@pytest.fixture
-def shop(tmp_path: Path) -> Ledger:
-    ledger = Ledger(Database(tmp_path / "shop.db"))
-    ledger.import_books("i", load_books(DATA / "lakshmi.json", DATA / "lakshmi_invoices.csv"))
-    return ledger
 
 
 def ids(ledger: Ledger) -> dict[str, int]:

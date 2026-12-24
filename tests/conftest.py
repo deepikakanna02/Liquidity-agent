@@ -7,10 +7,14 @@ from fastapi.testclient import TestClient
 
 from liquidity_agent.api import create_app
 from liquidity_agent.db import Database
+from liquidity_agent.importer import load_books
 from liquidity_agent.ledger import Ledger
 from liquidity_agent.models import InvoiceIn, Line, TransactionIn
+from liquidity_agent.policy import RulePolicy
 
 DAY = date(2026, 11, 2)
+TOKEN = "test-owner-token"  # noqa: S105
+DATA = Path(__file__).parent.parent / "data"
 
 
 def journal(debit: str, credit: str, paise: int, day: date = DAY) -> TransactionIn:
@@ -45,6 +49,15 @@ def ledger(tmp_path: Path) -> Ledger:
 
 
 @pytest.fixture
+def shop(tmp_path: Path) -> Ledger:
+    """The sample shop from the proposal."""
+    ledger = Ledger(Database(tmp_path / "shop.db"))
+    ledger.import_books("i", load_books(DATA / "lakshmi.json", DATA / "lakshmi_invoices.csv"))
+    return ledger
+
+
+@pytest.fixture
 def client(tmp_path: Path) -> Iterator[TestClient]:
-    with TestClient(create_app(str(tmp_path / "api.db"))) as client:
+    app = create_app(str(tmp_path / "api.db"), TOKEN, RulePolicy())
+    with TestClient(app, headers={"Authorization": f"Bearer {TOKEN}"}) as client:
         yield client

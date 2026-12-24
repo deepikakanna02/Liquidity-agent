@@ -172,8 +172,13 @@ def causes(position: Position) -> list[Cause]:
     return sorted(found, key=lambda c: (-c.improvement_paise, c.invoice_id))
 
 
-def rule_violations(position: Position, actions: Sequence[Action]) -> list[str]:
-    """Check actions against the owner's rules, independently of how they were generated."""
+def rule_violations(
+    position: Position, actions: Sequence[Action], *, count_promises: bool = False
+) -> list[str]:
+    """Check actions against the owner's rules, independently of how they were generated.
+
+    `count_promises` is for the later steps of a plan whose earlier step obtained a promise.
+    """
     settings = position.settings
     invoices = {invoice.id: invoice for invoice in position.invoices}
     problems = []
@@ -213,7 +218,7 @@ def rule_violations(position: Position, actions: Sequence[Action]) -> list[str]:
         part = 0 < action.amount_paise < invoice.amount_paise
         if not (part if action.kind == "split_payment" else whole):
             problems.append(f"{invoice.reference}: the amount does not match the bill")
-    if not problems and forecast(position, actions).shortfall_paise:
+    if not problems and forecast(position, actions, count_promises=count_promises).shortfall_paise:
         problems.append("cash would still fall below the reserve")
     return problems
 

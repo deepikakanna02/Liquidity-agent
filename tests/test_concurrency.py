@@ -65,6 +65,11 @@ def test_no_distinct_write_is_lost(ledger: Ledger) -> None:
     assert ledger.trial_balance().balanced
 
 
+def _path(ledger: Ledger) -> str:
+    assert isinstance(ledger.db, Database)
+    return ledger.db.path
+
+
 def _pay_from_new_process(args: tuple[str, int]) -> bool:
     path, invoice_id = args
     return Ledger(Database(path)).settle_invoice("same", invoice_id, PAY).replayed
@@ -74,7 +79,7 @@ def test_retries_from_separate_processes_pay_once(ledger: Ledger) -> None:
     invoice = ledger.create_invoice("bill", bill(paise=1_000)).value
     spawn = multiprocessing.get_context("spawn")
     with ProcessPoolExecutor(4, mp_context=spawn) as pool:
-        replayed = list(pool.map(_pay_from_new_process, [(ledger.db.path, invoice.id)] * 24))
+        replayed = list(pool.map(_pay_from_new_process, [(_path(ledger), invoice.id)] * 24))
     assert Counter(replayed) == {True: 23, False: 1}
     assert ledger.balance("1000").balance_paise == 99_000
 
@@ -110,7 +115,7 @@ module.Ledger(Database(sys.argv[1])).settle_invoice(
 def test_crash_after_posting_but_before_commit_is_safe_to_retry(ledger: Ledger) -> None:
     invoice = ledger.create_invoice("bill", bill(paise=1_000)).value
     died = subprocess.run(
-        [sys.executable, "-c", CRASH, ledger.db.path, str(invoice.id)], env=os.environ, check=False
+        [sys.executable, "-c", CRASH, _path(ledger), str(invoice.id)], env=os.environ, check=False
     )
     assert died.returncode == 9
     assert ledger.balance("1000").balance_paise == 100_000

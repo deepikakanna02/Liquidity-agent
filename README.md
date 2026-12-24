@@ -3,8 +3,8 @@
 A cash-flow agent for small businesses. It watches the books, spots a cash crunch coming, and
 proposes a fix that a person approves before anything happens.
 
-**Status:** the ledger and the cash engine work. The agent, scenarios and dashboard are next; see
-[docs/DESIGN.md](docs/DESIGN.md) for the design and phases.
+**Status:** the ledger, cash engine, agent and approval gate work. Scenario scores and the dashboard
+are next; see [docs/DESIGN.md](docs/DESIGN.md) for the design and phases.
 
 All data is synthetic and every external integration is simulated.
 
@@ -14,25 +14,31 @@ Needs [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv sync
+export OWNER_TOKEN=$(openssl rand -hex 32)
 uv run liquidity-import data/lakshmi.json --invoices data/lakshmi_invoices.csv
 uv run uvicorn --factory liquidity_agent.api:create_app
 ```
 
-Then open <http://127.0.0.1:8000/docs>. `/forecast`, `/causes` and `/plans` show the coming
-shortfall, what drives it, and the fixes that respect the owner's rules.
-
-Every write needs an `Idempotency-Key` header. Sending the
-same request again with the same key returns the first response and moves no money:
+In another terminal with the same `OWNER_TOKEN`:
 
 ```sh
-curl -i localhost:8000/invoices/3/settlement -H 'Idempotency-Key: pay-po-221' \
-  -H 'Content-Type: application/json' -d '{"occurred_on": "2026-11-06"}'
+auth="Authorization: Bearer $OWNER_TOKEN"
+curl -H "$auth" localhost:8000/forecast            # cash falls to ₹8,000 on 7 November
+curl -H "$auth" -X POST localhost:8000/runs        # the agent offers plans; nothing has run yet
+curl -H "$auth" -X POST localhost:8000/runs/1/approval \
+  -H 'Content-Type: application/json' -d '{"plan_id": "<an id from the offers>"}'
 ```
 
-The API has no login yet. Do not expose it to a network.
+<http://127.0.0.1:8000/docs> lists every endpoint. Writes to the ledger also need an
+`Idempotency-Key` header: sending the same request again with the same key returns the first response
+and moves no money.
+
+By default plans are chosen by rule, which is free. Set `AGENT_POLICY=llm` and `ANTHROPIC_API_KEY` to
+have Claude choose, explain and draft the messages; that costs money per run. See
+[.env.example](.env.example).
 
 ## Check it
 
 ```sh
-uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest --cov
+uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest -n auto --cov
 ```
