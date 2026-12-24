@@ -7,7 +7,7 @@ from contextlib import contextmanager
 from importlib.resources import files
 from pathlib import Path
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 BUSY_TIMEOUT_SECONDS = 30
 
 
@@ -24,12 +24,12 @@ class Database:
             conn.execute("BEGIN IMMEDIATE")
             try:
                 version = conn.execute("PRAGMA user_version").fetchone()[0]
-                if version == 0:
-                    for statement in _statements():
-                        conn.execute(statement)
-                    conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
-                elif version != SCHEMA_VERSION:
+                if version > SCHEMA_VERSION:
                     raise RuntimeError(f"unsupported schema version {version}")
+                for step in range(version + 1, SCHEMA_VERSION + 1):
+                    for statement in _statements(step):
+                        conn.execute(statement)
+                    conn.execute(f"PRAGMA user_version = {step}")
                 conn.execute("COMMIT")
             except BaseException:
                 conn.execute("ROLLBACK")
@@ -88,10 +88,11 @@ def _enable_wal(conn: sqlite3.Connection) -> None:
             time.sleep(0.01)
 
 
-def _statements() -> Iterator[str]:
-    """Split schema.sql. executescript() is avoided because it commits the open transaction."""
+def _statements(step: int) -> Iterator[str]:
+    """Split one schema file. executescript() is avoided because it commits the open transaction."""
     buffer = ""
-    for line in files(__package__).joinpath("schema.sql").read_text("utf-8").splitlines(True):
+    text = files(__package__).joinpath(f"schema_{step}.sql").read_text("utf-8")
+    for line in text.splitlines(True):
         buffer += line
         if sqlite3.complete_statement(buffer):
             yield buffer

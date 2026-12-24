@@ -45,6 +45,7 @@ def test_post_replay_and_conflict_over_http(client: TestClient) -> None:
         "/invoices",
         "/invoices/1/settlement",
         "/imports",
+        "/settings",
     ],
 )
 def test_every_write_needs_a_key(client: TestClient, path: str) -> None:
@@ -56,7 +57,7 @@ def test_there_are_no_other_write_endpoints(client: TestClient) -> None:
     """Fails when a new write route is added, as a reminder to add it to the test above."""
     paths = client.get("/openapi.json").json()["paths"]
     writes = {(m, p) for p, methods in paths.items() for m in methods if m != "get"}
-    assert len(writes) == 6
+    assert len(writes) == 7
     assert {m for m, _ in writes} == {"post"}
 
 
@@ -85,6 +86,25 @@ def test_accounts_and_reversal_routes(client: TestClient) -> None:
     assert client.get("/accounts/1000/balance").json()["balance_paise"] == 0
 
 
+def test_forecast_routes(client: TestClient) -> None:
+    assert client.get("/forecast").status_code == 409
+    books = load_books(DATA / "lakshmi.json", DATA / "lakshmi_invoices.csv")
+    client.post("/imports", headers=KEY, json=books.model_dump(mode="json"))
+    assert client.get("/forecast").json()["lowest_paise"] == 800_000
+    assert client.get("/causes").json()[0]["reference"] == "RENT-NOV"
+    assert [p["after_paise"] for p in client.get("/plans").json()] == [
+        3_400_000,
+        3_100_000,
+        3_600_000,
+    ]
+
+    assert books.settings is not None
+    relaxed = books.settings.model_copy(update={"reserve_paise": 0}).model_dump(mode="json")
+    reply = client.post("/settings", headers={"Idempotency-Key": "s"}, json=relaxed)
+    assert (reply.status_code, reply.json()) == (201, relaxed)
+    assert client.get("/plans").json() == []
+
+
 def test_import_the_sample_shop_then_pay_a_bill(client: TestClient) -> None:
     assert client.get("/health").json() == {"status": "ok"}
     books = load_books(DATA / "lakshmi.json", DATA / "lakshmi_invoices.csv")
@@ -99,7 +119,7 @@ def test_import_the_sample_shop_then_pay_a_bill(client: TestClient) -> None:
     assert trial["balanced"]
     assert balances["1000"] == 8_800_000
     assert balances["2000"] == 13_600_000
-    assert balances["1100"] == 3_900_000
+    assert balances["1100"] == 5_400_000
 
     (po221,) = [i for i in client.get("/invoices").json() if i["reference"] == "PO-221"]
     settled = client.post(

@@ -38,6 +38,13 @@ def load_books(books: Path, invoices: Path | None = None) -> BooksIn:
             rows += list(csv.DictReader(file))
     for row in rows:
         row["amount_paise"] = rupees_to_paise(str(row.pop("amount_rupees", "")))
+    if "settings" in raw:
+        raw["settings"] = {
+            (f"{name.removesuffix('_rupees')}_paise" if name.endswith("_rupees") else name): (
+                rupees_to_paise(str(value)) if name.endswith("_rupees") else value
+            )
+            for name, value in raw["settings"].items()
+        }
     opening = rupees_to_paise(str(raw.pop("opening_cash_rupees", "")))
     return BooksIn.model_validate({**raw, "opening_cash_paise": opening, "invoices": rows})
 

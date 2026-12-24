@@ -3,7 +3,7 @@
 A cash-flow agent for small businesses. It watches the books, spots a cash crunch coming, and
 proposes a fix that a person approves before anything happens.
 
-**Status:** the ledger core works. The agent, scenarios and dashboard are next; see
+**Status:** the ledger and the cash engine work. The agent, scenarios and dashboard are next; see
 [docs/DESIGN.md](docs/DESIGN.md) for the design and phases.
 
 All data is synthetic and every external integration is simulated.
@@ -18,7 +18,10 @@ uv run liquidity-import data/lakshmi.json --invoices data/lakshmi_invoices.csv
 uv run uvicorn --factory liquidity_agent.api:create_app
 ```
 
-Then open <http://127.0.0.1:8000/docs>. Every write needs an `Idempotency-Key` header. Sending the
+Then open <http://127.0.0.1:8000/docs>. `/forecast`, `/causes` and `/plans` show the coming
+shortfall, what drives it, and the fixes that respect the owner's rules.
+
+Every write needs an `Idempotency-Key` header. Sending the
 same request again with the same key returns the first response and moves no money:
 
 ```sh

@@ -61,6 +61,7 @@ too. Secrets are never tool arguments, so they never reach the log.
 | `transactions` | One financial event. Immutable once sealed |
 | `entries` | Signed lines of a transaction: **debit positive, credit negative** |
 | `invoices` | Dated payables and receivables, linked to their accrual and settlement transactions |
+| `settings` | Simulated date, daily sales and costs, and the owner's rules |
 | `idempotency_keys` | Key → request hash and stored response |
 
 - **Integer paise.** No floats anywhere. ₹88,000 is `8800000`.
@@ -156,8 +157,11 @@ These are targets, not results. They test the logic on synthetic data, not real-
 are ranked by counterfactual removal: take one item out and measure how much the lowest point
 improves. Plans combine at most two actions from four types (delay a supplier payment, split one,
 chase a receivable, defer a non-critical expense). Plans that break an owner rule are dropped. The
-rest are ranked by fewest actions, then highest minimum balance. The proposal's
+rest, up to 3, are ranked by fewest actions, then highest minimum balance. The proposal's
 probability-of-success score is left out because its inputs would have been invented.
+
+Two cautious choices: an overdue customer invoice is not counted until the money arrives, and a
+plan is checked up to its last moved payment, so it cannot hide a shortfall past the 14 days.
 
 **Reference case.** ₹88,000 opening cash, net ₹7,000 a day, ₹25,000 reserve, 14 days from
 2 November. The proposal gives no start date; 2 November is the one that reproduces its numbers,
@@ -177,6 +181,6 @@ which phase 2 must match exactly.
 - SQLite allows one writer at a time. That suits one shop; many tenants would need Postgres.
 - The no-overdraft rule checks total cash, not the balance on each past date, so a backdated
   payment could make an earlier day look negative.
-- Invoices are settled in full. Splitting a payment (phase 2) will replace one bill with two.
+- Invoices are settled in full. Splitting a payment voids one bill and creates two that add up to it.
 - Daily sales are assumed constant in the forecast.
 - Free hosting has no persistent disk, so the live demo reloads sample data on restart.

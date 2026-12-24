@@ -2,12 +2,14 @@
 
 import os
 from datetime import date
-from typing import Annotated, Literal
+from typing import Annotated
 
 from fastapi import Depends, FastAPI, Header, Query, Request, Response
 from fastapi.responses import JSONResponse
 
+from . import engine
 from .db import Database
+from .engine import Cause, Forecast, Plan
 from .ledger import Conflict, Invalid, KeyReused, Ledger, LedgerError, NotFound, Written
 from .models import (
     Account,
@@ -18,7 +20,9 @@ from .models import (
     Invoice,
     InvoiceIn,
     InvoiceKind,
+    InvoiceStatus,
     ReversalIn,
+    Settings,
     SettlementIn,
     Transaction,
     TransactionIn,
@@ -106,7 +110,7 @@ def create_app(database_path: str | None = None) -> FastAPI:
     def invoices(
         ledger: Books,
         kind: InvoiceKind | None = None,
-        status: Literal["open", "settled"] | None = None,
+        status: InvoiceStatus | None = None,
     ) -> list[Invoice]:
         return ledger.invoices(kind, status)
 
@@ -127,6 +131,25 @@ def create_app(database_path: str | None = None) -> FastAPI:
     @app.post("/imports", status_code=201)
     def import_books(ledger: Books, key: Key, body: BooksIn, response: Response) -> ImportResult:
         return _reply(ledger.import_books(key, body), response)
+
+    @app.post("/settings", status_code=201)
+    def save_settings(ledger: Books, key: Key, body: Settings, response: Response) -> Settings:
+        return _reply(ledger.save_settings(key, body), response)
+
+    # Read-only. The operations that change an invoice's terms are deliberately not exposed:
+    # they run only through the approval gate.
+
+    @app.get("/forecast")
+    def forecast(ledger: Books, count_promises: bool = False) -> Forecast:
+        return engine.forecast(ledger.position(), count_promises=count_promises)
+
+    @app.get("/causes")
+    def causes(ledger: Books) -> list[Cause]:
+        return engine.causes(ledger.position())
+
+    @app.get("/plans")
+    def plans(ledger: Books) -> list[Plan]:
+        return engine.plans(ledger.position())
 
     return app
 

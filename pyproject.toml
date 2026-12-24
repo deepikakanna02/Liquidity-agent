@@ -4,13 +4,13 @@ version = "0.1.0"
 description = "Approval-gated cash-flow agent for small businesses, on a double-entry ledger"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["fastapi>=0.115", "pydantic>=2.9", "uvicorn>=0.32"]
+dependencies = ["fastapi>=0.115", "pandas>=2.2", "pydantic>=2.9", "uvicorn>=0.32"]
 
 [project.scripts]
 liquidity-import = "liquidity_agent.importer:main"
 
 [dependency-groups]
-dev = ["httpx2", "hypothesis>=6.115", "mypy>=1.13", "pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8"]
+dev = ["httpx2", "hypothesis>=6.115", "mypy>=1.13", "pandas-stubs>=2.2", "pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8"]
 
 [build-system]
 requires = ["hatchling"]

@@ -1,5 +1,6 @@
 """Request and response shapes shared by the ledger, the importer and the API."""
 
+import hashlib
 from datetime import date
 from typing import Annotated, Literal, Self
 
@@ -85,15 +86,67 @@ class InvoiceIn(Model):
         return self
 
 
+InvoiceStatus = Literal["open", "settled", "void"]
+
+
 class Invoice(InvoiceIn):
     id: int
-    status: Literal["open", "settled"]
+    status: InvoiceStatus
     accrual_txn_id: int
     settlement_txn_id: int | None
+    original_due_on: date | None
+    promised_on: date | None
+    void_txn_id: int | None
 
 
 class SettlementIn(Model):
     occurred_on: date
+
+
+class DueDateIn(Model):
+    due_on: date
+
+
+class PromiseIn(Model):
+    promised_on: date
+
+
+class SplitIn(Model):
+    """Replace a bill with two: `first_paise` on the current due date, the rest later."""
+
+    occurred_on: date
+    first_paise: Paise
+    rest_due_on: date
+
+
+class SplitResult(Model):
+    first: Invoice
+    rest: Invoice
+
+
+class Settings(Model):
+    """What the forecast assumes, and the owner's rules."""
+
+    today: date
+    reserve_paise: Annotated[int, Field(strict=True, ge=0, le=MAX_PAISE)]
+    daily_sales_paise: Annotated[int, Field(strict=True, ge=0, le=MAX_PAISE)]
+    daily_costs_paise: Annotated[int, Field(strict=True, ge=0, le=MAX_PAISE)]
+    never_delay: list[Category] = ["rent", "salary"]
+    horizon_days: Annotated[int, Field(ge=1, le=90)] = 14
+    max_delay_days: Annotated[int, Field(ge=1, le=30)] = 7
+
+
+class Position(Model):
+    """Everything a forecast depends on, read in one snapshot."""
+
+    settings: Settings
+    cash_paise: int
+    invoices: list[Invoice]
+
+    @property
+    def version(self) -> str:
+        """Changes whenever any number behind the forecast changes."""
+        return hashlib.sha256(self.model_dump_json().encode()).hexdigest()
 
 
 class BooksIn(Model):
@@ -103,6 +156,7 @@ class BooksIn(Model):
     as_of: date
     opening_cash_paise: Paise
     invoices: Annotated[list[InvoiceIn], Field(max_length=1000)]
+    settings: Settings | None = None
 
 
 class ImportResult(Model):
