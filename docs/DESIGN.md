@@ -185,7 +185,7 @@ two, to keep what the owner has to judge small, so the agent escalates instead. 
 | 1 | Scaffold, CI, double-entry ledger, idempotency, invoices, import, API, tests |
 | 2 | Cash engine, simulated integrations, LLM orchestrator, approval gate, tool-call log |
 | 3 | 30 scenarios, automated scoring, measured pass rate |
-| 4 | Dashboard, live deploy, README with diagram and GIF, demo video, interview notes, CV bullets |
+| 4 | Dashboard, live deploy, README with diagram and GIF, demo video |
 
 **Cash engine rules (phase 2).** Balance per day is `B(t) = B(t-1) + inflows - outflows`. Causes
 are ranked by counterfactual removal: take one item out and measure how much the lowest point
