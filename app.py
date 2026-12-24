@@ -26,8 +26,9 @@ from liquidity_agent.sim import DayIn, Script
 from liquidity_agent.tools import rupees
 
 HERE = Path(__file__).parent
-BLUE, GREY, RED = "#257de0", "#9a9a9a", "#dc3c3d"
-INK, MUTED, GRID = "#191919", "#666666", "#e7e7e7"
+BLUE, GREY, RED = "#338ced", "#8a8a8a", "#dc3c3d"
+BLACK, INK, MUTED, GRID, AXIS = "#000000", "#efefef", "#9c9c9c", "#262626", "#474747"
+STEPS = [1_000, 2_000, 5_000, 10_000, 20_000, 50_000, 100_000, 200_000, 500_000, 1_000_000]
 STATES = {
     "awaiting_approval": ("Waiting for your decision", "orange", ":material/pending_actions:"),
     "awaiting_receipt": ("Waiting for a promised payment", "blue", ":material/hourglass_top:"),
@@ -158,36 +159,39 @@ def cash_chart(now: Forecast, reserve: int, after: Forecast | None = None) -> go
         marker={
             "color": RED if bad else BLUE,
             "size": 11,
-            "line": {"color": "#ffffff", "width": 2},
+            "line": {"color": BLACK, "width": 2},
         },
         showlegend=False,
         hoverinfo="skip",
     )
-    figure.add_annotation(
-        x=shown.lowest_on,
-        y=shown.lowest_paise / 100,
-        text=f"<b>Lowest {rupees(shown.lowest_paise)}</b>",
-        font={"color": INK, "size": 13},
-        showarrow=False,
-        yshift=-18 if bad else 24,
-        bgcolor="rgba(255,255,255,0.85)",
-    )
+    if after is None:  # A plan's card already states its lowest point.
+        figure.add_annotation(
+            x=shown.lowest_on,
+            y=shown.lowest_paise / 100,
+            text=f"<b>Lowest {rupees(shown.lowest_paise)}</b>",
+            font={"color": INK, "size": 13},
+            showarrow=False,
+            yshift=-18,
+            bgcolor=BLACK,
+        )
     values = [d.balance_paise / 100 for path in (now, after) if path for d in path.days]
     low, high = min(values), max(*values, reserve / 100)
+    step = next(s for s in STEPS if high / s <= 6)
+    ticks = list(range(int(min(0, low) // step) * step, int(high) + step, step))
     figure.update_layout(
         height=300 if after else 360,
         margin={"l": 0, "r": 8, "t": 8, "b": 0},
-        plot_bgcolor="#ffffff",
-        paper_bgcolor="#ffffff",
+        plot_bgcolor=BLACK,
+        paper_bgcolor=BLACK,
         hovermode="x unified",
         showlegend=after is not None,
         legend={"orientation": "h", "y": 1.02, "yanchor": "bottom", "x": 0},
         font={"color": MUTED, "size": 13},
     )
-    figure.update_xaxes(tickformat="%-d %b", showgrid=False, linecolor="#c2c2c2", automargin=True)
+    figure.update_xaxes(tickformat="%-d %b", showgrid=False, linecolor=AXIS, automargin=True)
     figure.update_yaxes(
-        tickprefix="₹",
-        tickformat=",.0f",
+        tickvals=ticks,
+        ticktext=[rupees(tick * 100) for tick in ticks],
         gridcolor=GRID,
         zeroline=False,
         automargin=True,
@@ -215,14 +219,14 @@ def cause_chart(found: list[Any]) -> go.Figure:
     figure.update_layout(
         height=48 * len(found) + 20,
         margin={"l": 0, "r": 60, "t": 0, "b": 0},
-        plot_bgcolor="#ffffff",
-        paper_bgcolor="#ffffff",
+        plot_bgcolor=BLACK,
+        paper_bgcolor=BLACK,
         font={"color": INK, "size": 13},
     )
     longest = max(c.improvement_paise for c in found) / 100
     figure.update_xaxes(visible=False, range=[0, longest * 1.35])
     figure.update_yaxes(
-        autorange="reversed", ticks="outside", ticklen=8, tickcolor="#ffffff", automargin=True
+        autorange="reversed", ticks="outside", ticklen=8, tickcolor=BLACK, automargin=True
     )
     return figure
 
@@ -383,7 +387,7 @@ def plans_page() -> None:
 
 def details(kind: str, detail: dict[str, Any]) -> str:
     if kind == "plans_offered":
-        return f"{detail['plans']} plans to choose from"
+        return f"{detail['plans']} to choose from"
     if kind == "approved":
         return f"Approved by the {detail['owner']}"
     if kind == "action_result":

@@ -6,17 +6,23 @@ proposes a fix that a person approves before anything happens.
 **Measured:** 29 of 30 seeded scenarios pass (96.7%) with the rule-based policy. The Claude policy has
 not been scored yet. All numbers: [docs/RESULTS.md](docs/RESULTS.md).
 
-**Status:** the ledger, cash engine, agent, approval gate and scenario scoring work. The dashboard is
-next; see [docs/DESIGN.md](docs/DESIGN.md) for the design and phases.
+**Status:** the ledger, cash engine, agent, approval gate and scenario scoring and dashboard
+work. Hosting is next; see [docs/DESIGN.md](docs/DESIGN.md) for the design and phases.
 
 All data is synthetic and every external integration is simulated.
 
 ## Run it
 
-Needs [uv](https://docs.astral.sh/uv/).
+Needs [uv](https://docs.astral.sh/uv/). The dashboard, with its own copy of the sample shop:
 
 ```sh
 uv sync
+uv run streamlit run app.py
+```
+
+The API:
+
+```sh
 export OWNER_TOKEN=$(openssl rand -hex 32)
 uv run liquidity-import data/lakshmi.json --invoices data/lakshmi_invoices.csv
 uv run uvicorn --factory liquidity_agent.api:create_app
