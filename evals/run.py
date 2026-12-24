@@ -2,6 +2,10 @@
 
     uv run python -m evals.run                      # rule-based policy, free
     uv run python -m evals.run --policy llm --max-usd 5   # Claude, costs money
+    uv run python -m evals.run --policy gemini --model NAME   # free with a key that has no billing
+
+A Gemini run that uses up the day's free requests stops and saves what it has. Run the same command
+again later and it carries on from there.
 
 Each scenario runs for 21 simulated days on a fresh database. A scripted owner approves whatever the
 agent recommends. Results go to evals/results/<policy>.json and docs/RESULTS.md.
@@ -25,12 +29,14 @@ import anthropic
 from liquidity_agent.agent import Agent, Run
 from liquidity_agent.db import Database
 from liquidity_agent.engine import causes, forecast
+from liquidity_agent.gemini import GeminiPolicy, client
 from liquidity_agent.ledger import CASH, Conflict, Ledger
 from liquidity_agent.llm import LLMPolicy
 from liquidity_agent.models import BooksIn, DueDateIn, InvoiceIn
 from liquidity_agent.policy import Policy, RulePolicy
 from liquidity_agent.sim import DayIn, Script, World
 
+from .free_tier import Patient, QuotaUsedUp
 from .oracle import DAYS, FIXED, MAX_DELAY
 from .report import report
 
@@ -276,7 +282,8 @@ def summarise(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Score the agent on the frozen scenarios.")
-    parser.add_argument("--policy", choices=["rules", "llm"], default="rules")
+    parser.add_argument("--policy", choices=["rules", "llm", "gemini"], default="rules")
+    parser.add_argument("--model", help="Gemini model name")
     parser.add_argument("--max-usd", type=float, help="required for llm: stop at this cost")
     parser.add_argument("--min-passed", type=int, default=0, help="fail below this many passes")
     parser.add_argument("--out", type=Path, default=HERE / "results")
@@ -287,24 +294,45 @@ def main(argv: list[str] | None = None) -> int:
     policy: Policy = RulePolicy()
     if args.policy == "llm":
         policy = LLMPolicy(anthropic.Anthropic(), MODEL)
+    if args.policy == "gemini":
+        if not args.model:
+            parser.error("--policy gemini needs --model")
+        key = os.environ.get("GEMINI_API_KEY", "set-by-the-network-proxy")
+        policy = GeminiPolicy(client(key, Patient()), args.model)
     scenarios = load()
+    name = args.policy
+    partial = args.out / f"{name}-partial.json"
     results: list[dict[str, Any]] = []
-    # In small batches, so the spending check between them means something.
-    with ThreadPoolExecutor(3) as pool:
-        for start in range(0, len(scenarios), 3):
+    if name == "gemini" and partial.exists():
+        saved = json.loads(partial.read_text("utf-8"))
+        if saved["policy"] == policy.name:
+            results = saved["scenarios"]
+            print(f"carrying on after {len(results)} scenarios", file=sys.stderr)
+    # In small batches, so the spending check between them means something. One at a time for
+    # Gemini, whose free tier counts requests per minute.
+    size = 1 if name == "gemini" else 3
+    with ThreadPoolExecutor(size) as pool:
+        for start in range(len(results), len(scenarios), size):
             if args.max_usd and usd(results) >= args.max_usd:
                 print(f"stopped early: reached ${args.max_usd}", file=sys.stderr)
                 break
-            batch = scenarios[start : start + 3]
-            results += pool.map(lambda scenario: play(scenario, policy), batch)
+            batch = scenarios[start : start + size]
+            try:
+                results += list(pool.map(lambda scenario: play(scenario, policy), batch))
+            except QuotaUsedUp as error:
+                print(f"stopped early: {error}", file=sys.stderr)
+                break
 
     complete = len(results) == len(scenarios)
     summary = summarise(results, scenarios[: len(results)])
-    name = args.policy if complete else f"{args.policy}-partial"
     args.out.mkdir(parents=True, exist_ok=True)
-    body = {"policy": policy.name, "summary": summary, "cost_usd_at_most": round(usd(results), 2)}
+    body: dict[str, Any] = {"policy": policy.name, "summary": summary}
+    if name == "llm":
+        body["cost_usd_at_most"] = round(usd(results), 2)
     text = json.dumps({**body, "scenarios": results}, indent=1) + "\n"
-    (args.out / f"{name}.json").write_text(text, "utf-8")
+    (args.out / f"{name}.json" if complete else partial).write_text(text, "utf-8")
+    if complete:
+        partial.unlink(missing_ok=True)
     for result in results:
         wrong = [name for name, ok in result["checks"].items() if not ok]
         detail = f"  {wrong} got {result['outcome']}" if wrong else ""

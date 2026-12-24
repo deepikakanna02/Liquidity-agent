@@ -862,6 +862,7 @@ source = { editable = "." }
 dependencies = [
     { name = "anthropic" },
     { name = "fastapi" },
+    { name = "httpx2" },
     { name = "pandas" },
     { name = "plotly" },
     { name = "pydantic" },
@@ -885,6 +886,7 @@ dev = [
 requires-dist = [
     { name = "anthropic", specifier = ">=2.25.0" },
     { name = "fastapi", specifier = ">=0.115" },
+    { name = "httpx2", specifier = ">=2.18.2" },
     { name = "pandas", specifier = ">=2.2" },
     { name = "plotly", specifier = ">=7.3.0" },
     { name = "pydantic", specifier = ">=2.9" },

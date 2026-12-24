@@ -22,7 +22,7 @@ This shows the logic is right on made-up shops. It is not real-world accuracy.
 | Runs with a complete audit trail | 100% | 30/30 (100.0%) |
 | Books correct to the paisa, nothing paid twice | 100% | 30/30 (100.0%) |
 
-The LLM policy has not been scored.
+The Claude policy has not been scored.
 
 ## Failures with `rules`
 
