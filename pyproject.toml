@@ -8,7 +8,9 @@ dependencies = [
     "anthropic>=2.25.0",
     "fastapi>=0.115",
     "pandas>=2.2",
+    "plotly>=7.3.0",
     "pydantic>=2.9",
+    "streamlit>=1.69.0",
     "uvicorn>=0.32",
 ]
 
@@ -50,7 +52,7 @@ extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header"]
 
 [tool.mypy]
 strict = true
-files = ["src", "tests", "evals"]
+files = ["src", "tests", "evals", "app.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -63,3 +65,7 @@ source = ["liquidity_agent"]
 [tool.coverage.report]
 fail_under = 90
 show_missing = true
+
+[[tool.mypy.overrides]]
+module = "plotly.*"
+ignore_missing_imports = true
