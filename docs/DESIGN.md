@@ -13,19 +13,21 @@ Two rules shape everything below:
 
 ```mermaid
 flowchart LR
-    Owner([Business owner]) --> UI[Streamlit dashboard]
-    UI -->|REST| API[FastAPI]
-    API --> Orch[Orchestrator<br/>state machine + one LLM]
-    Orch --> Reg[Tool registry<br/>tools allowed in this state]
-    Reg --> Eng[Cash engine<br/>forecast, causes, simulate, verify]
-    Orch -->|proposes a plan| Gate{Approval gate}
-    API -->|owner decision| Gate
-    Gate -->|approved plan only| Sim[[Simulated integrations]]
-    Eng --> DB[(SQLite<br/>ledger, plans, approvals, audit)]
-    Reg --> DB
+    Owner([Owner]) --> UI[Streamlit dashboard]
+    Client([API client]) --> API[FastAPI<br/>owner token]
+    UI --> Agent
+    API --> Agent[Agent<br/>saved state machine]
+    Agent --> Policy[Policy<br/>rules or Claude]
+    Policy -->|reads, picks a plan| Engine[Cash engine<br/>forecast, causes, plans]
+    Agent -->|approved plan| Gate{Approval gate}
+    Gate --> Sim[[Simulated suppliers<br/>and customers]]
+    Engine --> DB[(SQLite<br/>double-entry ledger<br/>and audit log)]
+    Agent --> DB
     Gate --> DB
-    Sim -->|outcomes| DB
 ```
+
+The dashboard runs the agent in its own process, with a private database per visitor, instead of calling
+the API. That lets the public demo run as one free service and keeps visitors apart.
 
 The original proposal's diagram also drew an arrow from the orchestrator straight to the
 integrations. That would bypass the gate, so it does not exist here.

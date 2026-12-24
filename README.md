@@ -3,13 +3,47 @@
 A cash-flow agent for small businesses. It watches the books, spots a cash crunch coming, and
 proposes a fix that a person approves before anything happens.
 
-**Measured:** 29 of 30 seeded scenarios pass (96.7%) with the rule-based policy. The Claude policy has
-not been scored yet. All numbers: [docs/RESULTS.md](docs/RESULTS.md).
+**[Live demo](https://liquidity-agent.onrender.com)** · [Two-minute video](docs/demo/demo.mp4) · [Results](docs/RESULTS.md) ·
+[Design](docs/DESIGN.md)
 
-**Status:** the ledger, cash engine, agent, approval gate and scenario scoring and dashboard
-work. Hosting is next; see [docs/DESIGN.md](docs/DESIGN.md) for the design and phases.
+![The agent spots a shortfall, proposes a fix, and replans when a supplier refuses](docs/demo/demo.gif)
 
-All data is synthetic and every external integration is simulated.
+The live demo is on free hosting, so the first visit can take a minute to wake it up.
+
+## What it does
+
+- Forecasts 14 days of cash and ranks what is causing a shortfall.
+- Offers up to three plans. Rent and salaries are never delayed.
+- Does nothing until the owner approves, and checks that approval again before every step.
+- Plans again when a supplier refuses or a customer pays late, then hands over after three tries.
+- Keeps double-entry books in which a retried payment cannot move money twice.
+
+## Results
+
+**29 of 30 seeded scenarios pass (96.7%)** with the rule-based policy. A separate program that shares no
+code with the agent worked out the right answers before the first run. The scenarios are synthetic, so
+this is not real-world accuracy. The Claude policy is built but has not been scored.
+
+## How it works
+
+```mermaid
+flowchart LR
+    Owner([Owner]) --> UI[Streamlit dashboard]
+    Client([API client]) --> API[FastAPI<br/>owner token]
+    UI --> Agent
+    API --> Agent[Agent<br/>saved state machine]
+    Agent --> Policy[Policy<br/>rules or Claude]
+    Policy -->|reads, picks a plan| Engine[Cash engine<br/>forecast, causes, plans]
+    Agent -->|approved plan| Gate{Approval gate}
+    Gate --> Sim[[Simulated suppliers<br/>and customers]]
+    Engine --> DB[(SQLite<br/>double-entry ledger<br/>and audit log)]
+    Agent --> DB
+    Gate --> DB
+```
+
+Code does all the money maths. Claude, when switched on, can only pick one of the plans the engine has
+already checked, explain it and draft the messages. All data is synthetic and every supplier, customer
+and bank is simulated.
 
 ## Run it
 
